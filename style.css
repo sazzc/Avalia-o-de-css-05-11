@@ -1,0 +1,223 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: black;
+    color: plum;
+}
+
+
+.principal {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    grid-template-rows: 80px 1fr 60px;
+    grid-template-areas:
+        "header header"
+        "aside content"
+        "footer footer";
+    min-height: 100vh;
+}
+
+
+.header {
+    grid-area: header;
+    background-color: darkmagenta;
+    color: palevioletred;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.nav {
+    display: flex;
+    gap: 20px;
+}
+
+.nav a {
+    color: rgb(0, 238, 255);
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav a:hover {
+    text-decoration: underline;
+    color: pink;
+}
+
+
+.aside {
+    grid-area: aside;
+    background-color: pink;
+    color: blue;
+    padding: 20px;
+}
+
+.aside ul {
+    list-style: none;
+}
+
+.aside a {
+    color: rgb(163, 9, 155);
+    text-decoration: none;
+    display: block;
+    padding: 8px 0;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.aside a:hover {
+    background-color: rgb(138, 136, 136);
+    border-radius: 4px;
+    padding-left: 10px;
+}
+
+.texto{
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+    padding: 20px;
+
+
+}
+
+
+
+.texto {
+    background-color:palevioletred;
+    color: rgb(86, 21, 119);
+    border-radius: 8px;
+    box-shadow: 2px 2px 5px darkred;
+    height: 350px;
+    width: 1050px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+
+
+.content {
+    grid-area: content;
+    padding: 20px;
+}
+
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.card {
+    position: relative;
+    background-color: palevioletred;
+    border-radius: 12px;
+    box-shadow: 2px 2px 10px darkred;
+    width: 250px;
+    height: 350px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 4px 4px 15px darkred;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card span {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    background: rgba(0,0,0,0.4);
+    padding: 5px 0;
+    border-radius: 0 0 12px 12px;
+}
+
+button {
+
+    padding: 10px;
+    color: black;
+    background-color: pink;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+button:hover{
+
+    background-color: darkmagenta;
+    color: rgb(156, 236, 236);
+}
+
+button:active{
+background-color: rgb(121, 21, 202);
+}
+
+.footer {
+    grid-area: footer;
+    background-color: darkmagenta;
+    text-align: center;
+    padding: 10px;
+    font-size: 0.9rem;
+}
+
+/*  TABLETS */
+
+@media(max-width:1024px) {
+
+    .card{
+        width: 45%;
+    }
+    }
+    
+    @media(max-width:600px){
+    main{
+        flex-direction: column;
+        align-items: center;
+    }
+        .card{
+            width: 90%;
+        }
+    }
+    
+    /* CELULAR */
+    
+    @media(max-width:600px){
+        main{
+            flex-direction: column;
+            align-items: center;
+    
+        }
+        .card{
+            width: 90%;
+        }
+    
+        header, fooder{
+            text-align: center;
+        }
+    }
+
